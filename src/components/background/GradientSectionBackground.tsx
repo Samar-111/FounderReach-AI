@@ -21,7 +21,6 @@ export function GradientSectionBackground({
     <div className={`relative overflow-hidden ${className}`}>
       <AnimatedBackground variant={variant} />
 
-      {/* Floating Document-Inspired Frames (for Resume Upload step) */}
       {decorativeDocumentShapes && (
         <div
           aria-hidden="true"
@@ -32,7 +31,6 @@ export function GradientSectionBackground({
         </div>
       )}
 
-      {/* Floating Abstract Luminous Frames (for Showcase / Comparison sections) */}
       {decorativeAbstractShapes && (
         <div
           aria-hidden="true"
@@ -43,7 +41,6 @@ export function GradientSectionBackground({
         </div>
       )}
 
-      {/* Foreground Content Layer */}
       <div className="relative z-10">{children}</div>
     </div>
   );

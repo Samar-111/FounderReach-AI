@@ -34,7 +34,6 @@ export async function getActiveUser(explicitUserId?: string) {
     if (cookieUser) return cookieUser;
   }
 
-  // Fallback for unauthenticated/API CLI access only: resolve seeded demo workspace user
   const user = await prisma.user.findFirst({
     orderBy: { createdAt: "asc" },
     include: PROFILE_INCLUDE,

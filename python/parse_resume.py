@@ -5,9 +5,7 @@ import sys
 import zipfile
 import xml.etree.ElementTree as ET
 
-
 def try_ocr_pdf(path: str) -> str:
-    """Attempt local OCR via pytesseract + PyMuPDF/pdf2image if installed."""
     if not shutil.which("tesseract"):
         return ""
     try:
@@ -16,9 +14,8 @@ def try_ocr_pdf(path: str) -> str:
     except ImportError:
         return ""
 
-    # Prefer PyMuPDF if installed (needs no external poppler binary)
     try:
-        import fitz  # PyMuPDF
+        import fitz
 
         doc = fitz.open(path)
         texts = []
@@ -35,7 +32,6 @@ def try_ocr_pdf(path: str) -> str:
     except Exception:
         return ""
 
-    # Fallback to pdf2image if installed
     try:
         from pdf2image import convert_from_path
 
@@ -45,14 +41,11 @@ def try_ocr_pdf(path: str) -> str:
     except Exception:
         return ""
 
-
 def extract_pdf(path: str):
-    """Extract text from PDF using PyMuPDF / pdfplumber / pypdf with encrypted & scanned detection."""
     has_images = False
     text_parts = []
     engine_used = "python (pdf)"
 
-    # 1. Check encryption & image presence with pypdf first if available
     try:
         from pypdf import PdfReader
 
@@ -83,14 +76,12 @@ def extract_pdf(path: str):
                 "error": "This PDF is password-protected. Please unlock it before uploading.",
                 "code": "ENCRYPTED_PDF",
             }
-        # Corrupted header/xref check
         if "eof marker" in err_msg or "stream has ended" in err_msg or "invalid pdf" in err_msg:
             return {
                 "error": "This PDF file appears corrupted or incomplete and cannot be read.",
                 "code": "CORRUPTED_FILE",
             }
 
-    # 2. Prefer PyMuPDF (fitz) if installed, then pdfplumber, then pypdf
     try:
         import fitz
 
@@ -126,7 +117,6 @@ def extract_pdf(path: str):
                     "error": "This PDF is password-protected. Please unlock it before uploading.",
                     "code": "ENCRYPTED_PDF",
                 }
-            # Fallback to pypdf text extraction
             try:
                 from pypdf import PdfReader
 
@@ -144,7 +134,6 @@ def extract_pdf(path: str):
 
     joined = "\n".join(text_parts).strip()
 
-    # 3. Handle scanned / image-based PDFs cleanly
     if len(joined) < 20:
         ocr_text = try_ocr_pdf(path)
         if len(ocr_text) >= 20:
@@ -163,11 +152,9 @@ def extract_pdf(path: str):
 
     return {"text": joined, "engine": engine_used, "ocrUsed": False}
 
-
 def extract_docx(path: str):
-    """Extract paragraphs, headers, and table cells from DOCX using python-docx or XML fallback."""
     try:
-        import docx  # python-docx
+        import docx
 
         doc = docx.Document(path)
         lines = []
@@ -230,7 +217,6 @@ def extract_docx(path: str):
             "code": "CORRUPTED_FILE",
         }
 
-
 def main():
     if len(sys.argv) < 2:
         print(json.dumps({"error": "No file path provided", "code": "BAD_INPUT"}))
@@ -256,7 +242,6 @@ def main():
     except Exception as e:
         print(json.dumps({"error": str(e), "code": "PARSE_ERROR"}))
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()

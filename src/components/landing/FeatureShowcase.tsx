@@ -31,7 +31,6 @@ export function FeatureShowcase() {
           stagger={0.06}
           className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
         >
-          {/* 1. Resume intelligence */}
           <StaggerItem>
             <HoverCard className="flex h-full flex-col justify-between rounded-2xl border border-indigo-100/80 bg-white/88 p-6 shadow-xs backdrop-blur-xs transition-shadow hover:border-indigo-200 hover:shadow-md">
               <div>
@@ -63,7 +62,6 @@ export function FeatureShowcase() {
             </HoverCard>
           </StaggerItem>
 
-          {/* 2. Smart founder matching */}
           <StaggerItem>
             <HoverCard className="flex h-full flex-col justify-between rounded-2xl border border-indigo-100/80 bg-white/88 p-6 shadow-xs backdrop-blur-xs transition-shadow hover:border-indigo-200 hover:shadow-md">
               <div>
@@ -102,7 +100,6 @@ export function FeatureShowcase() {
             </HoverCard>
           </StaggerItem>
 
-          {/* 3. Curated startup database */}
           <StaggerItem>
             <HoverCard className="flex h-full flex-col justify-between rounded-2xl border border-indigo-100/80 bg-white/88 p-6 shadow-xs backdrop-blur-xs transition-shadow hover:border-indigo-200 hover:shadow-md">
               <div>
@@ -133,7 +130,6 @@ export function FeatureShowcase() {
             </HoverCard>
           </StaggerItem>
 
-          {/* 4. Founder profiles */}
           <StaggerItem>
             <HoverCard className="flex h-full flex-col justify-between rounded-2xl border border-indigo-100/80 bg-white/88 p-6 shadow-xs backdrop-blur-xs transition-shadow hover:border-indigo-200 hover:shadow-md">
               <div>
@@ -168,7 +164,6 @@ export function FeatureShowcase() {
             </HoverCard>
           </StaggerItem>
 
-          {/* 5. Personalized outreach */}
           <StaggerItem>
             <HoverCard className="flex h-full flex-col justify-between rounded-2xl border border-indigo-100/80 bg-white/88 p-6 shadow-xs backdrop-blur-xs transition-shadow hover:border-indigo-200 hover:shadow-md">
               <div>
@@ -190,7 +185,6 @@ export function FeatureShowcase() {
             </HoverCard>
           </StaggerItem>
 
-          {/* 6. Outreach tracking */}
           <StaggerItem>
             <HoverCard className="flex h-full flex-col justify-between rounded-2xl border border-indigo-100/80 bg-white/88 p-6 shadow-xs backdrop-blur-xs transition-shadow hover:border-indigo-200 hover:shadow-md">
               <div>

@@ -79,7 +79,6 @@ export default function OutreachTrackerPage() {
     id: string,
     patch: { status?: string; notes?: string; followUpDate?: string | null }
   ) {
-    // Optimistically move card smoothly in UI before server confirmation
     if (patch.status) {
       setItems((prev) =>
         prev.map((row) => (row.id === id ? { ...row, status: patch.status! } : row))

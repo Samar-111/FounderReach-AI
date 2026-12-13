@@ -59,7 +59,6 @@ export function ResumeUploadDemo() {
         </button>
       </div>
 
-      {/* Upload Dropzone Preview */}
       <div className="relative overflow-hidden rounded-xl border border-dashed border-stone-300 bg-[#FAF9F7] p-4">
         {phase === "scanning" && !reduced && (
           <motion.div
@@ -115,7 +114,6 @@ export function ResumeUploadDemo() {
         </div>
       </div>
 
-      {/* Extracted Profile Panel */}
       <ProfileExtractionDemo ready={phase === "complete"} />
     </div>
   );

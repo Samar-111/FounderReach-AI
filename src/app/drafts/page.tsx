@@ -338,7 +338,6 @@ function DraftsWorkspaceInner() {
       ) : (
         <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12">
           <AmbientGlow variant="email" position="center" className="-top-6" />
-          {/* Left Queue: Saved Drafts (3/12) */}
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
@@ -381,7 +380,6 @@ function DraftsWorkspaceInner() {
             </div>
           </motion.div>
 
-          {/* Center Composition Surface (6/12) */}
           {selected && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -390,7 +388,6 @@ function DraftsWorkspaceInner() {
               className="relative z-10 flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white/95 p-6 shadow-xs backdrop-blur-xs lg:col-span-6"
             >
               <div>
-                {/* Founder Context Header + Animated Tone Switcher */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
                   <div className="flex items-center gap-3">
                     <FounderAvatar name={selected.founder.name} size="sm" />
@@ -410,7 +407,6 @@ function DraftsWorkspaceInner() {
                     </div>
                   </div>
 
-                  {/* Tone Segmented Control with Shared layoutId */}
                   <div className="relative inline-flex items-center rounded-xl border border-stone-200 bg-[#FAF9F7] p-0.5">
                     {(["professional", "friendly", "direct"] as ComposerTone[]).map((t) => {
                       const active = tone === t;
@@ -437,7 +433,6 @@ function DraftsWorkspaceInner() {
                   </div>
                 </div>
 
-                {/* Writing Surface with Smooth Regeneration Crossfade */}
                 <AnimatePresence mode="wait">
                   {regenerating ? (
                     <motion.div
@@ -534,7 +529,6 @@ function DraftsWorkspaceInner() {
                 </AnimatePresence>
               </div>
 
-              {/* Action Toolbar */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <MotionButton
@@ -610,7 +604,6 @@ function DraftsWorkspaceInner() {
             </motion.div>
           )}
 
-          {/* Right Panel: Why this email feels personal (3/12) */}
           {selected && (
             <motion.aside
               initial={{ opacity: 0, x: 10 }}
@@ -683,7 +676,6 @@ function DraftsWorkspaceInner() {
         </div>
       )}
 
-      {/* Animated Modal for Own-Email Test Send */}
       <MotionModal open={testModalOpen} onClose={() => setTestModalOpen(false)} maxWidth="max-w-md">
         <div className="flex items-center gap-2 text-amber-700">
           <AlertTriangle className="h-5 w-5" />

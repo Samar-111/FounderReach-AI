@@ -204,7 +204,6 @@ export default function FounderProfilePage() {
         Back to Discover
       </Link>
 
-      {/* Editorial Profile Header with Sequential Entrance */}
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -304,9 +303,7 @@ export default function FounderProfilePage() {
         </div>
       </motion.section>
 
-      {/* Editorial Two-Column Layout */}
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
-        {/* Main Content (7/12) */}
         <div className="space-y-6 lg:col-span-7">
           <Reveal y={14}>
             <section className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs space-y-5">
@@ -440,7 +437,6 @@ export default function FounderProfilePage() {
           </Reveal>
         </div>
 
-        {/* Right Rail (5/12) */}
         <div className="space-y-6 lg:col-span-5">
           {data.match && (
             <Reveal delay={0.06} y={14}>

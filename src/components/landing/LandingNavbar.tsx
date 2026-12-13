@@ -61,7 +61,6 @@ export function LandingNavbar() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
-          {/* Brand */}
           <Link href="/" className="group flex items-center gap-2.5">
             <motion.div
               whileHover={{ rotate: -5, scale: 1.05 }}
@@ -83,7 +82,6 @@ export function LandingNavbar() {
             </span>
           </Link>
 
-          {/* Desktop Links */}
           <nav className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((item) => {
               const active = activeId === item.id && scrolled;
@@ -108,7 +106,6 @@ export function LandingNavbar() {
             })}
           </nav>
 
-          {/* Actions */}
           <div className="hidden items-center gap-2.5 md:flex">
             <Link
               href="/login"
@@ -124,7 +121,6 @@ export function LandingNavbar() {
             </Link>
           </div>
 
-          {/* Mobile Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="rounded-lg p-2 text-zinc-700 hover:bg-stone-200/60 md:hidden"
@@ -135,7 +131,6 @@ export function LandingNavbar() {
         </div>
       </header>
 
-      {/* Mobile Dropdown Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div

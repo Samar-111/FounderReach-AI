@@ -35,18 +35,18 @@ model UserProfile {
   githubUrl          String?
   linkedinUrl        String?
   portfolioUrl       String?
-  preferredDomains   String       @default("[]") // JSON string array
-  preferredRoles     String       @default("[]") // JSON string array
-  preferredLocations String       @default("[]") // JSON string array
-  preferredStages    String       @default("[]") // JSON string array
-  careerInterests    String       @default("[]") // JSON string array
-  suggestedInterests String       @default("[]") // JSON string array (resume-derived suggestions)
-  suggestedRoles     String       @default("[]") // JSON string array (resume-derived suggestions)
-  suggestedDomains   String       @default("[]") // JSON string array (resume-derived suggestions)
+  preferredDomains   String       @default("[]")
+  preferredRoles     String       @default("[]")
+  preferredLocations String       @default("[]")
+  preferredStages    String       @default("[]")
+  careerInterests    String       @default("[]")
+  suggestedInterests String       @default("[]")
+  suggestedRoles     String       @default("[]")
+  suggestedDomains   String       @default("[]")
   resumeFileName     String?
   resumeText         String?
-  achievements       String       @default("[]") // JSON string array
-  certifications     String       @default("[]") // JSON string array
+  achievements       String       @default("[]")
+  certifications     String       @default("[]")
   onboardingComplete Boolean      @default(false)
   createdAt          DateTime     @default(now())
   updatedAt          DateTime     @updatedAt
@@ -93,7 +93,7 @@ model Project {
   profile     UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
   name        String
   description String?
-  techStack   String      @default("[]") // JSON string array
+  techStack   String      @default("[]")
   url         String?
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
@@ -106,7 +106,7 @@ model Skill {
   profileId String
   profile   UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
   name      String
-  category  String      @default("Technical") // Technical | Language | Framework | AI/ML | Cloud
+  category  String      @default("Technical")
   createdAt DateTime    @default(now())
 
   @@unique([profileId, name])
@@ -121,7 +121,7 @@ model Startup {
   description  String
   industry     String
   subindustry  String?
-  tags         String    @default("[]") // JSON array
+  tags         String    @default("[]")
   website      String?
   domain       String?
   headquarters String
@@ -133,7 +133,7 @@ model Startup {
   linkedinUrl  String?
   sourceUrl    String
   mxValid      Boolean   @default(false)
-  completeness Int       @default(0) // 0-100 percentage of verified fields
+  completeness Int       @default(0)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
@@ -186,7 +186,7 @@ model FounderEmail {
   founderId   String
   founder     Founder  @relation(fields: [founderId], references: [id], onDelete: Cascade)
   email       String?
-  status      String   @default("Unknown") // Verified | Publicly listed, not independently verified | Inferred | Invalid | Unknown
+  status      String   @default("Unknown")
   method      String   @default("Not publicly available")
   syntaxValid Boolean  @default(false)
   mxValid     Boolean  @default(false)
@@ -204,16 +204,16 @@ model Match {
   user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   founderId          String
   founder            Founder  @relation(fields: [founderId], references: [id], onDelete: Cascade)
-  totalScore         Int      // 0-100
-  skillScore         Int      // 0-30
-  domainScore        Int      // 0-25
-  experienceScore    Int      // 0-20
-  roleScore          Int      // 0-15
-  locationStageScore Int      // 0-10
+  totalScore         Int
+  skillScore         Int
+  domainScore        Int
+  experienceScore    Int
+  roleScore          Int
+  locationStageScore Int
   semanticScore      Float    @default(0)
   primaryConnection  String
-  reasons            String   // JSON array of 3-4 reasons
-  overlapFacts       String   // JSON object of matched skills/projects/domains
+  reasons            String
+  overlapFacts       String
   dismissed          Boolean  @default(false)
   computedAt         DateTime @default(now())
 
@@ -243,11 +243,11 @@ model EmailDraft {
   subject            String
   body               String
   highlightedLine    String?
-  factsUsed          String   @default("[]") // JSON string array of grounded facts used
-  generationEngine   String   @default("deterministic") // ollama | deterministic
+  factsUsed          String   @default("[]")
+  generationEngine   String   @default("deterministic")
   tone               String   @default("concise")
   reviewed           Boolean  @default(false)
-  status             String   @default("Draft") // Draft | Reviewed | Test Sent | Ready to Send
+  status             String   @default("Draft")
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -266,7 +266,7 @@ model Outreach {
   draftId      String?
   draft        EmailDraft? @relation(fields: [draftId], references: [id], onDelete: SetNull)
   subject      String
-  status       String     @default("Draft") // Draft | Reviewed | Test Sent | Ready to Send | Contacted | Replied | Follow-up Needed | Not Interested
+  status       String     @default("Draft")
   notes        String?
   followUpDate DateTime?
   lastActionAt DateTime   @default(now())

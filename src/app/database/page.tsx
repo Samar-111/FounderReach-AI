@@ -394,7 +394,6 @@ export default function StartupDatabasePage() {
         </div>
       )}
 
-      {/* Animated Modals */}
       <MotionModal open={addOpen} onClose={() => setAddOpen(false)} maxWidth="max-w-xl">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-semibold text-zinc-900">

@@ -99,7 +99,6 @@ export function FounderDiscoveryDemo() {
         </span>
       </div>
 
-      {/* Animated Search Bar */}
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-indigo-600" />
         <div className="w-full rounded-xl border border-stone-200 bg-[#FAF9F7] py-2 pl-9 pr-3 text-xs text-zinc-800">
@@ -110,7 +109,6 @@ export function FounderDiscoveryDemo() {
         </div>
       </div>
 
-      {/* Interactive Industry Filters */}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {FILTERS.map((f) => {
           const active = filter === f;
@@ -136,7 +134,6 @@ export function FounderDiscoveryDemo() {
         })}
       </div>
 
-      {/* Ranked Demo Cards */}
       <div className="mt-3.5 space-y-2">
         <AnimatePresence mode="popLayout">
           {visible.slice(0, 3).map((founder, idx) => {
@@ -178,7 +175,6 @@ export function FounderDiscoveryDemo() {
         </AnimatePresence>
       </div>
 
-      {/* Inline Selected Profile Preview */}
       {activeFounder && (
         <AnimatePresence mode="wait">
           <motion.div

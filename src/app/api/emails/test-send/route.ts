@@ -28,7 +28,6 @@ export async function POST(req: NextRequest) {
 
     const { draftId, recipientEmail } = parsed.data;
 
-    // Strict safety guard: ONLY allow test send to the user's own profile email
     if (recipientEmail.trim().toLowerCase() !== user.profile.email.trim().toLowerCase()) {
       return NextResponse.json(
         {

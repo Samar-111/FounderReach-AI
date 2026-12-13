@@ -33,7 +33,6 @@ export function StartupMarquee() {
       </div>
 
       <div className="relative z-10 mt-6 overflow-hidden">
-        {/* Soft Horizontal Edge Masks */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#eef4ff] to-transparent sm:w-28" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f0faff] to-transparent sm:w-28" />
 

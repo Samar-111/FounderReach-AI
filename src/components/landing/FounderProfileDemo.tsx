@@ -31,7 +31,6 @@ export function FounderProfileDemo() {
         </span>
       </div>
 
-      {/* Founder Header */}
       <div className="flex items-start justify-between gap-3 border-b border-stone-100 pb-4">
         <div className="flex items-center gap-3">
           <FounderAvatar name="Rohan Kulkarni" size="md" />
@@ -57,9 +56,7 @@ export function FounderProfileDemo() {
         <MatchRing score={94} size={44} />
       </div>
 
-      {/* Two-Column Profile Content */}
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12">
-        {/* Experience Timeline */}
         <div className="space-y-3 sm:col-span-7">
           <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
             Professional background
@@ -81,7 +78,6 @@ export function FounderProfileDemo() {
           </StaggerContainer>
         </div>
 
-        {/* Right Side: Your Common Ground */}
         <div className="rounded-xl border border-indigo-200/70 bg-indigo-50/35 p-3.5 sm:col-span-5">
           <div className="text-[10px] font-semibold uppercase tracking-wider text-indigo-700">
             Your common ground

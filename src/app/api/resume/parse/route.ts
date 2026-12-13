@@ -6,7 +6,7 @@ import {
   ResumeParseError,
 } from "@/lib/resume-parser";
 
-const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB limit
+const MAX_SIZE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = new Set([".pdf", ".docx", ".txt"]);
 
 export async function POST(req: NextRequest) {

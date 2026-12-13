@@ -143,7 +143,6 @@ export async function generatePersonalizedColdEmail(
     return fallback;
   }
 
-  // Attempt optional local Ollama generation with strict factual grounding & fast timeout
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);

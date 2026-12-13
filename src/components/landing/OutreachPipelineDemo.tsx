@@ -119,7 +119,6 @@ export function OutreachPipelineDemo() {
             })}
           </div>
 
-          {/* Activity Timeline */}
           <div className="mt-6 rounded-2xl border border-indigo-100/90 bg-white/88 p-4 backdrop-blur-xs">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
               <Clock className="h-3.5 w-3.5" /> Demo activity timeline

@@ -37,11 +37,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* ============================================================
-   Multi-Layer Animated Background System (CSS + Pseudo-Elements)
-   Engineered so continuous motion is clearly visible over 3-5s intervals
-   ============================================================ */
-
 @keyframes fr-aurora-ribbon-1 {
   0%, 100% {
     transform: translate3d(-12%, -6%, 0) scale(1) rotate(-6deg);
@@ -75,7 +70,6 @@ body {
   }
 }
 
-/* Traveling horizontal & diagonal luminous waves */
 @keyframes fr-wave-sweep-x {
   0% {
     transform: translate3d(-55%, 0%, 0) skewX(-14deg) scaleY(1);
@@ -106,7 +100,6 @@ body {
   }
 }
 
-/* Sweeping radial light beam */
 @keyframes fr-beam-sweep {
   0%, 100% {
     transform: rotate(-16deg) scale(1);
@@ -118,7 +111,6 @@ body {
   }
 }
 
-/* Soft periodic pulse & color breathing */
 @keyframes fr-light-pulse {
   0%, 100% {
     transform: scale(0.92);
@@ -130,7 +122,6 @@ body {
   }
 }
 
-/* Mesh pseudo-element background-position & transform drift */
 @keyframes fr-mesh-drift-a {
   0%, 100% {
     transform: translate3d(-6%, -4%, 0) scale(1.06);
@@ -224,7 +215,6 @@ body {
   will-change: transform, opacity;
 }
 
-/* Layered CSS pseudo-element mesh canvas */
 .fr-mesh-canvas {
   position: relative;
 }
@@ -254,7 +244,6 @@ body {
   will-change: transform;
 }
 
-/* Animated gradient border for featured hero preview & CTA cards */
 .fr-gradient-border {
   background: linear-gradient(
     120deg,
@@ -268,7 +257,6 @@ body {
   animation: fr-gradient-border-shift 8s ease infinite;
 }
 
-/* Subtle moving SVG grain texture */
 .fr-noise-animated {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
   background-repeat: repeat;
@@ -276,7 +264,6 @@ body {
   will-change: transform;
 }
 
-/* Pause animations cleanly when tab is hidden or reduced motion is preferred */
 html.fr-tab-hidden .fr-aurora-1,
 html.fr-tab-hidden .fr-aurora-2,
 html.fr-tab-hidden .fr-aurora-3,
@@ -312,7 +299,6 @@ html.fr-tab-hidden .fr-mesh-canvas::after {
   }
 }
 
-/* Refined minimal scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

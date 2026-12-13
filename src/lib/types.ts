@@ -10,12 +10,12 @@ export interface OverlapFacts {
 
 export interface MatchResult {
   totalScore: number;
-  skillScore: number;         // max 30
-  domainScore: number;        // max 25
-  experienceScore: number;    // max 20
-  roleScore: number;          // max 15
-  locationStageScore: number; // max 10
-  semanticScore: number;      // 0..1 TF-IDF cosine similarity
+  skillScore: number;
+  domainScore: number;
+  experienceScore: number;
+  roleScore: number;
+  locationStageScore: number;
+  semanticScore: number;
   primaryConnection: string;
   reasons: string[];
   overlapFacts: OverlapFacts;

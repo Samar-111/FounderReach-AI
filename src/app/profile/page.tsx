@@ -136,7 +136,6 @@ function OnboardingWizardContent() {
   const progressPct = Math.round((step / STEPS.length) * 100);
   const hasExtractedResume = Boolean(profile.resumeFileName);
 
-  // Separate extracted/selected interests from dynamically suggested ones
   const selectedInterestsSet = new Set(profile.careerInterests.map((x) => x.toLowerCase()));
   const resumeSuggestedInterests = profile.suggestedInterests.filter(
     (x) => !selectedInterestsSet.has(x.toLowerCase())
@@ -211,7 +210,6 @@ function OnboardingWizardContent() {
         </div>
       )}
 
-      {/* Animated Progress Stepper */}
       <div className="rounded-2xl border border-stone-200/90 bg-white/90 p-4 shadow-xs backdrop-blur-xs">
         <div className="h-1 w-full overflow-hidden rounded-full bg-stone-100">
           <motion.div
@@ -254,7 +252,6 @@ function OnboardingWizardContent() {
 
       <MotionToast message={feedback} />
 
-      {/* Direction-Aware Step Views Reading From Single Shared Onboarding Profile */}
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={step}
@@ -265,7 +262,6 @@ function OnboardingWizardContent() {
           transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
           className="rounded-2xl border border-stone-200/90 bg-white/95 p-6 shadow-xs backdrop-blur-xs sm:p-8"
         >
-          {/* STEP 01: Upload Resume + Live Editable Review of Shared Profile */}
           {step === 1 && (
             <div className="space-y-6">
               <div>
@@ -333,7 +329,6 @@ function OnboardingWizardContent() {
                 />
               </motion.label>
 
-              {/* Explicit Error State */}
               {parseError && (
                 <div className="rounded-2xl border border-rose-200 bg-rose-50/90 p-5 space-y-3">
                   <div className="flex items-start gap-2.5 text-rose-900">
@@ -369,7 +364,6 @@ function OnboardingWizardContent() {
                 </div>
               )}
 
-              {/* Live Editable View of Shared Profile After Extraction */}
               {hasExtractedResume && (
                 <div className="rounded-2xl border border-indigo-200 bg-indigo-50/45 p-5 space-y-4">
                   <div className="flex flex-col justify-between gap-3 border-b border-indigo-200/70 pb-3 sm:flex-row sm:items-center">
@@ -411,7 +405,6 @@ function OnboardingWizardContent() {
                     </div>
                   )}
 
-                  {/* Quick Summary / Inline Correction Grid */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div className="rounded-xl border border-indigo-100 bg-white p-3.5 text-xs space-y-1">
                       <div className="font-semibold text-zinc-800">Identity & Contact</div>
@@ -479,7 +472,6 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 02: Personal Details & Education (Reads/Writes Shared Profile) */}
           {step === 2 && (
             <div className="space-y-6">
               <div>
@@ -674,7 +666,6 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 03: Skills, Experience, Projects, Certifications */}
           {step === 3 && (
             <div className="space-y-6">
               <div>
@@ -932,7 +923,6 @@ function OnboardingWizardContent() {
                 </div>
               </div>
 
-              {/* Certifications Section */}
               <div className="border-t border-stone-100 pt-5 space-y-3">
                 <div className="flex items-center gap-2">
                   <Award className="h-4 w-4 text-indigo-700" />
@@ -986,7 +976,6 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 04: Extracted Interests vs Resume-Based Suggestions */}
           {step === 4 && (
             <div className="space-y-6">
               <div>
@@ -999,7 +988,6 @@ function OnboardingWizardContent() {
                 </p>
               </div>
 
-              {/* A. Selected / Extracted Interests */}
               <div className="space-y-2.5">
                 <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                   Your selected & extracted interests ({profile.careerInterests.length})
@@ -1047,7 +1035,6 @@ function OnboardingWizardContent() {
                 </div>
               </div>
 
-              {/* B. Resume-Suggested Interests */}
               {resumeSuggestedInterests.length > 0 && (
                 <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-indigo-900">
@@ -1070,7 +1057,6 @@ function OnboardingWizardContent() {
                 </div>
               )}
 
-              {/* C. Other General Options */}
               {generalUnselectedInterests.length > 0 && (
                 <div className="border-t border-stone-100 pt-4 space-y-2.5">
                   <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -1092,7 +1078,6 @@ function OnboardingWizardContent() {
                 </div>
               )}
 
-              {/* D. Target Roles */}
               <div className="border-t border-stone-100 pt-5 space-y-3">
                 <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                   Target roles ({profile.preferredRoles.length} selected)
@@ -1152,7 +1137,6 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 05: Dynamic Industry Suggestions & Locations */}
           {step === 5 && (
             <div className="space-y-6">
               <div>
@@ -1260,7 +1244,6 @@ function OnboardingWizardContent() {
             </div>
           )}
 
-          {/* STEP 06: Final Review */}
           {step === 6 && (
             <div className="space-y-6">
               <div>

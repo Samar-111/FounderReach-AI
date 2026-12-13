@@ -67,13 +67,11 @@ export function AmbientGlow({
 
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      {/* Pulsing Radial Light Core */}
       <div
         className={`fr-light-pulse absolute h-[420px] w-[420px] rounded-full blur-3xl sm:h-[540px] sm:w-[540px] ${posClass}`}
         style={{ background: position === "right" ? colors.secondary : colors.primary }}
       />
 
-      {/* Sweeping Radial Light Beam */}
       <div
         className="fr-beam-sweep absolute -top-24 left-1/2 h-[520px] w-[130%] -translate-x-1/2 blur-2xl mix-blend-multiply"
         style={{ background: colors.beam, transformOrigin: "50% 0%" }}

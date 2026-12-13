@@ -103,7 +103,6 @@ export async function POST(req: NextRequest) {
       return attachSessionCookie(res, existing.id);
     }
 
-    // mode === "signup": always create an isolated clean workspace (never reuse demo profile data)
     if (!fullName || !email) {
       return NextResponse.json(
         { error: "Full name and email are required to start onboarding." },

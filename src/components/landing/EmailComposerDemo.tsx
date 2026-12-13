@@ -84,7 +84,6 @@ export function EmailComposerDemo() {
         </button>
       </div>
 
-      {/* Subject */}
       <motion.div
         animate={{ opacity: step >= 2 ? 1 : 0.3 }}
         transition={{ duration: 0.25 }}
@@ -96,7 +95,6 @@ export function EmailComposerDemo() {
         <div className="mt-0.5 text-xs font-semibold text-zinc-900">{DEMO_SUBJECT}</div>
       </motion.div>
 
-      {/* Body */}
       <div className="mt-3">
         {editing ? (
           <textarea
@@ -130,7 +128,6 @@ export function EmailComposerDemo() {
         )}
       </div>
 
-      {/* Personalization Facts */}
       <motion.div
         animate={{ opacity: step >= 4 ? 1 : 0.3 }}
         transition={{ duration: 0.25 }}
@@ -146,7 +143,6 @@ export function EmailComposerDemo() {
         ))}
       </motion.div>
 
-      {/* Actions & Disclaimer */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
         <span className="inline-flex items-center gap-1 text-[10px] text-zinc-500">
           <Shield className="h-3 w-3 text-indigo-600" />

@@ -180,8 +180,6 @@ export async function PUT(req: NextRequest) {
       new Map(data.skills.map((s) => [s.name.trim().toLowerCase(), s])).values()
     );
 
-    // If user is currently on the shared Demo workspace and uploads/edits a custom onboarding profile,
-    // isolate them into a fresh User session so Demo data never leaks and stays intact.
     let targetUserId = activeUser.id;
     let targetProfileId = activeUser.profile.id;
     let switchedSession = false;
@@ -226,7 +224,6 @@ export async function PUT(req: NextRequest) {
       targetProfileId = created.profile!.id;
       switchedSession = true;
 
-      // Populate child tables in a single batch transaction
       const childOps = [
         ...(data.educations.length > 0
           ? [
@@ -435,7 +432,6 @@ export async function DELETE() {
       return NextResponse.json({ error: "Profile not found" }, { status: 404 });
     }
 
-    // If clicking Clear Profile / Start Blank from Demo mode, spin up an isolated clean workspace
     if (isDemoProfile(user)) {
       const sessionEmail = `onboarding-${crypto.randomUUID()}@session.local`;
       const created = await prisma.user.create({

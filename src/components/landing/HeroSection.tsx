@@ -73,7 +73,6 @@ export function HeroSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [userInteracted, setUserInteracted] = useState(false);
 
-  // Subtle automated selection cycle until user interacts directly
   useEffect(() => {
     if (reduced || userInteracted) return;
     const id = setInterval(() => {
@@ -93,7 +92,6 @@ export function HeroSection() {
     <section className="relative -mt-16 flex min-h-[92vh] items-center overflow-hidden px-4 pt-28 pb-18 sm:px-8 sm:pt-32 sm:pb-24">
       <AnimatedBackground variant="hero" />
 
-      {/* Luminous Floating Focal Shapes Behind Headline & Preview */}
       <div
         aria-hidden="true"
         className="fr-light-pulse pointer-events-none absolute top-24 left-[6%] h-52 w-72 rounded-full bg-violet-400/20 blur-3xl"
@@ -105,7 +103,6 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl w-full">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Hero Copy */}
           <StaggerContainer stagger={0.08} delayChildren={0.04} className="lg:col-span-6">
             <StaggerItem y={10}>
               <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-medium text-zinc-700 shadow-2xs">
@@ -153,7 +150,6 @@ export function HeroSection() {
             </StaggerItem>
           </StaggerContainer>
 
-          {/* Right: Animated Live Product Preview */}
           <motion.div
             initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -162,7 +158,6 @@ export function HeroSection() {
           >
             <div className="fr-gradient-border rounded-[19px] p-[1.5px] shadow-[0_18px_50px_rgba(79,70,229,0.12)]">
               <div className="relative rounded-[17px] bg-white/92 p-4 backdrop-blur-xs sm:p-5">
-              {/* Mock Browser Window Chrome */}
               <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-stone-200" />
@@ -174,7 +169,6 @@ export function HeroSection() {
                 </span>
               </div>
 
-              {/* User Profile Header inside Preview */}
               <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200/70 bg-[#FAF9F7] px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-700 text-[10px] font-semibold text-white">
@@ -194,7 +188,6 @@ export function HeroSection() {
                 </span>
               </div>
 
-              {/* Sequential Demo Founder Cards */}
               <div className="mt-3.5 space-y-2">
                 {DEMO_MATCHES.map((item, idx) => {
                   const selected = idx === selectedIdx;
@@ -256,7 +249,6 @@ export function HeroSection() {
                 })}
               </div>
 
-              {/* Expanding Context Card for Selected Demo Founder */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeDemo.id}

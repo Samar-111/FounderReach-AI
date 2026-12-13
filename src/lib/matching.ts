@@ -77,7 +77,6 @@ export function computeCosineSimilarity(textA: string, textB: string): number {
   return Number((dot / (Math.sqrt(normA) * Math.sqrt(normB))).toFixed(4));
 }
 
-// Curated technical domain-to-skill affinity mapping for transparent skill scoring
 const DOMAIN_SKILL_AFFINITIES: Record<string, string[]> = {
   "AI/ML": [
     "Python", "Machine Learning", "RAG", "LangChain", "LangGraph", "Generative AI",
@@ -147,7 +146,6 @@ export function computeFounderMatch(
   const userSkillNames = user.skills.map((s) => s.name);
   const affinitySkills = new Set(DOMAIN_SKILL_AFFINITIES[startup.industry] ?? DOMAIN_SKILL_AFFINITIES["SaaS"]);
 
-  // A. Skill compatibility (30%)
   const directTextSkillHits = userSkillNames.filter((skill) => {
     const token = skill.toLowerCase().replace(/\.js$/, "");
     return fullTargetCorpus.includes(token);
@@ -163,7 +161,6 @@ export function computeFounderMatch(
   }
   const skillScore = Math.round(skillRatio * 30);
 
-  // B. Domain compatibility (25%)
   const userInterestsLower = [...user.careerInterests, ...user.preferredDomains].map((i) => i.toLowerCase());
   const matchedDomains: string[] = [];
 
@@ -196,7 +193,6 @@ export function computeFounderMatch(
     )
   );
 
-  // C. Experience & Project compatibility (20%) + TF-IDF semantic similarity
   const userProfileText = [
     user.careerInterests.join(" "),
     userSkillNames.join(" "),
@@ -237,7 +233,6 @@ export function computeFounderMatch(
   const semanticPoints = Math.min(Math.round(semanticSimilarity * 24), 6);
   const experienceScore = Math.min(20, projectPoints + expPoints + semanticPoints);
 
-  // D. Role compatibility (15%)
   const userRolesLower = user.preferredRoles.map((r) => r.toLowerCase());
   const wantsEngOrAi = userRolesLower.some((r) => /software|backend|full|ai|engineer|developer/.test(r));
   const isTechFounder = /(cto|tech|engineer|ai|product|co-?founder|ceo|founder)/i.test(founder.designation + " " + founder.background);
@@ -250,7 +245,6 @@ export function computeFounderMatch(
   if (hasCareers) roleScore += 2;
   roleScore = Math.min(15, roleScore);
 
-  // E. Location & Stage preference (10%)
   const hqLower = startup.headquarters.toLowerCase();
   const userLocsLower = [user.location, ...user.preferredLocations].map((l) => l.toLowerCase());
   let locationMatch: string | null = null;
@@ -276,7 +270,6 @@ export function computeFounderMatch(
     Math.min(100, skillScore + domainScore + experienceScore + roleScore + locationStageScore)
   );
 
-  // Build concise primary connection label
   let primaryConnection = `${startup.industry} Alignment`;
   if (matchedProjects.length > 0) {
     primaryConnection = `${startup.industry} & ${matchedProjects[0]}`;
@@ -284,12 +277,10 @@ export function computeFounderMatch(
     primaryConnection = `${combinedSkillHits.slice(0, 2).join(" / ")} Fit`;
   }
 
-  // Extract a crisp verified fact from founder bio if available
   const firstSentence = founder.background
     .split(/(?<=[.!?])\s+/)
     .find((s) => s.trim().length > 15 && !/not publicly available/i.test(s));
 
-  // Build 3-4 explainable, non-fabricated reasons
   const reasons: string[] = [];
   if (combinedSkillHits.length > 0) {
     reasons.push(

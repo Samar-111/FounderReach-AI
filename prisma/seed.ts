@@ -89,7 +89,6 @@ async function main() {
 
   console.log(`Seeding ${startups.length} Indian startups...`);
 
-  // Clear existing data cleanly for idempotent seeding
   await prisma.followUp.deleteMany();
   await prisma.outreach.deleteMany();
   await prisma.emailDraft.deleteMany();
@@ -106,7 +105,6 @@ async function main() {
   await prisma.userProfile.deleteMany();
   await prisma.user.deleteMany();
 
-  // 1. Seed default user (Samar Anand — editable in UI)
   const careerInterests = [
     "Backend Engineering",
     "Software Development",
@@ -214,7 +212,6 @@ async function main() {
     },
   });
 
-  // 2. Seed all startups & founders
   const createdFounders: Array<{
     founderId: string;
     founderName: string;
@@ -377,7 +374,6 @@ async function main() {
     await prisma.match.createMany({ data: matchRows });
   }
 
-  // 3. Seed 3 realistic starter drafts / saved prospects (strictly Draft & Reviewed — never pretending emails were sent)
   createdFounders.sort((a, b) => b.matchScore - a.matchScore);
   const seenCompanies = new Set<string>();
   const top3: typeof createdFounders = [];

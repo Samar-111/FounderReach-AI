@@ -102,7 +102,7 @@ Ethnus | MERN Stack Intern
     expect(parsed.fullName).toBe("Samar Anand");
     expect(parsed.email).toBe("samar.test@example.edu");
     expect(parsed.githubUrl).toBe("https://github.com/Samar-111");
-    expect(parsed.linkedinUrl).toBeNull(); // Must NOT invent missing LinkedIn URL
+    expect(parsed.linkedinUrl).toBeNull();
     expect(parsed.educations[0]?.institution).toContain("VIT Bhopal");
     expect(parsed.educations[0]?.cgpa).toBe("8.63/10");
     expect(parsed.skills.map((s) => s.name)).toContain("FastAPI");
@@ -165,7 +165,6 @@ Ethnus | MERN Stack Intern
   });
 
   it("extracts completely distinct resumes independently without cross-resume contamination", () => {
-    // Test B: Completely different person, phone, college, skills, experience, projects, certifications
     const resumeB = `
 PRIYA NAIR
 priya.nair@iiith.ac.in | +91 98450 11223 | Hyderabad
@@ -213,7 +212,6 @@ Distributed Systems, Fintech Infrastructure
     expect(parsedB.suggestedDomains).not.toContain("AI/ML");
     expect(JSON.stringify(parsedB)).not.toMatch(/Samar|VIT Bhopal|Ethnus|VibeCode|MedQueue/i);
 
-    // Test C: Resume with missing fields must return null/empty and populate reviewFlags
     const resumeC = `
 Arjun Verma
 arjun.verma@outlook.com
@@ -232,7 +230,7 @@ Java, Spring Boot, MySQL
     expect(parsedC.experiences).toHaveLength(0);
     expect(parsedC.projects).toHaveLength(0);
     expect(parsedC.certifications).toHaveLength(0);
-    expect(parsedC.careerInterests).toHaveLength(0); // Never invent missing interests
+    expect(parsedC.careerInterests).toHaveLength(0);
     expect(parsedC.suggestedInterests).toContain("Backend Engineering");
     expect(parsedC.suggestedDomains).toContain("SaaS");
     expect(parsedC.suggestedDomains).not.toContain("AI/ML");

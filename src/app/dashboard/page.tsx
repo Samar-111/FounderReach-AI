@@ -147,7 +147,6 @@ export default function OverviewPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-10">
-      {/* Coordinated Editorial Hero Sequence */}
       <section className="relative overflow-hidden rounded-2xl border border-indigo-100/90 bg-white/88 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_10px_28px_rgba(67,56,202,0.05)] backdrop-blur-xs sm:p-10">
         <AmbientGlow variant="hero" position="top" />
         <StaggerContainer stagger={0.07} delayChildren={0.03} className="relative z-10 max-w-3xl">
@@ -206,7 +205,6 @@ export default function OverviewPage() {
           </StaggerItem>
         </StaggerContainer>
 
-        {/* Sequential Typographic Statistics Strip */}
         <StaggerContainer
           stagger={0.06}
           delayChildren={0.22}
@@ -263,7 +261,6 @@ export default function OverviewPage() {
         </StaggerContainer>
       </section>
 
-      {/* Scroll-Triggered Outreach Progress + Matching Profile */}
       <Reveal y={18}>
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <div className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs lg:col-span-2">
@@ -378,7 +375,6 @@ export default function OverviewPage() {
         </section>
       </Reveal>
 
-      {/* People Worth Knowing — Scroll-Triggered Staggered Cards */}
       <section className="space-y-4">
         <Reveal y={14}>
           <div className="flex items-end justify-between">
@@ -468,7 +464,6 @@ export default function OverviewPage() {
         </StaggerContainer>
       </section>
 
-      {/* Bottom Row: Scroll-Revealed Recently Saved & Recent Activity */}
       <Reveal y={18}>
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs">

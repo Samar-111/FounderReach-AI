@@ -46,7 +46,6 @@ export function ProductComparison() {
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* Traditional Cold Outreach */}
           <Reveal y={16}>
             <div className="h-full rounded-2xl border border-stone-200/90 bg-white/90 p-7 shadow-xs backdrop-blur-xs">
               <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -67,7 +66,6 @@ export function ProductComparison() {
             </div>
           </Reveal>
 
-          {/* FounderReach */}
           <Reveal delay={0.08} y={16}>
             <div className="h-full rounded-2xl border border-indigo-200/90 bg-white/92 p-7 shadow-[0_10px_32px_rgba(67,56,202,0.08)] backdrop-blur-xs">
               <div className="text-xs font-semibold uppercase tracking-wider text-indigo-700">

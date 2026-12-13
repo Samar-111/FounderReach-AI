@@ -197,7 +197,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
   const profileRef = useRef<OnboardingProfile | null>(null);
   profileRef.current = profile;
 
-  // Hydrate shared profile once from authenticated DB session + restore step if same userId
   useEffect(() => {
     let active = true;
     const urlStep =
@@ -266,7 +265,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
           skills: d.skills || [],
         };
 
-        // Restore saved step / transient UI metadata only if it belongs to this exact user session
         try {
           const rawSession = sessionStorage.getItem(SESSION_STORAGE_KEY);
           if (rawSession) {
@@ -312,7 +310,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     };
   }, []);
 
-  // Keep sessionStorage & URL ?step in sync for refresh resilience
   useEffect(() => {
     if (!profile || loading) return;
     try {
@@ -332,7 +329,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         window.history.replaceState({}, "", url.toString());
       }
     } catch {
-      // ignore storage quota errors
     }
   }, [profile, step, loading]);
 
@@ -398,7 +394,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
       setDirection(clamped >= step ? 1 : -1);
       setStep(clamped);
 
-      // Persist non-demo edits silently in background so refreshing on the next step never loses edits
       const current = profileRef.current;
       if (!skipPersist && !uploadInFlightRef.current && current && !current.isDemo) {
         persistToBackend(current, {
@@ -477,7 +472,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         const isDuplicate = Boolean(fileHash && lastFileHashRef.current === fileHash);
         if (fileHash) lastFileHashRef.current = fileHash;
 
-        // Immediately replace the SINGLE shared profile state cleanly from extracted resume data
         const currentUserId = profileRef.current?.userId || "";
         const extractedProfile = buildProfileFromParsed(
           currentUserId,
@@ -489,8 +483,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
 
         setProfile(extractedProfile);
 
-        // Immediately persist this shared onboarding profile into PostgreSQL (creating an isolated
-        // non-demo session if currently in Demo Mode) so Steps 2..6 AND refreshes show THIS profile
         const saved = await persistToBackend(extractedProfile, {
           complete: false,
           ensureIsolatedSession: true,
@@ -601,7 +593,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         try {
           sessionStorage.removeItem(SESSION_STORAGE_KEY);
         } catch {
-          // ignore
         }
         window.dispatchEvent(new Event("fr-profile-updated"));
         setFeedback({

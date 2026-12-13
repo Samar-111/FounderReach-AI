@@ -139,7 +139,6 @@ function DiscoverFoundersInner() {
       setSearch(q);
       setPage(1);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   function showToast(text: string, type: "success" | "info" = "success") {
@@ -202,7 +201,6 @@ function DiscoverFoundersInner() {
   return (
     <div className="relative mx-auto max-w-6xl space-y-7">
       <AmbientGlow variant="discovery" position="top" className="-top-10 h-64" />
-      {/* Editorial Header */}
       <Reveal y={12}>
         <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -215,7 +213,6 @@ function DiscoverFoundersInner() {
             </p>
           </div>
 
-          {/* Animated Grid / List Segmented Toggle */}
           <div className="flex items-center gap-3 self-start sm:self-auto">
             <span className="font-mono text-xs text-zinc-500">{total} founders</span>
             <div className="relative inline-flex rounded-lg border border-stone-200 bg-white p-0.5">
@@ -252,7 +249,6 @@ function DiscoverFoundersInner() {
 
       <MotionToast message={toast} />
 
-      {/* Search & Filter Surface */}
       <Reveal delay={0.05} y={12}>
         <div className="space-y-3 rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs">
           <div className="flex flex-col gap-3 md:flex-row">
@@ -323,7 +319,6 @@ function DiscoverFoundersInner() {
             </div>
           </div>
 
-          {/* Animated Industry Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             {PRIMARY_INDUSTRIES.map((ind) => {
               const active = industry === ind.value;
@@ -348,7 +343,6 @@ function DiscoverFoundersInner() {
         </div>
       </Reveal>
 
-      {/* Results Area */}
       {loading ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -642,7 +636,6 @@ function DiscoverFoundersInner() {
         </motion.div>
       )}
 
-      {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white px-5 py-3 shadow-xs">
           <MotionButton

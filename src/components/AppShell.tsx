@@ -166,7 +166,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <MotionConfig reducedMotion="user">
       <div className="relative flex min-h-screen text-zinc-900">
         <AnimatedBackground variant={bgVariant} fixed />
-        {/* Desktop Sidebar */}
         <aside
           className={`relative z-20 hidden shrink-0 border-r border-indigo-100/80 bg-white/80 backdrop-blur-md transition-[width] duration-200 ease-out lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col ${
             collapsed ? "w-[68px]" : "w-60"
@@ -277,7 +276,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         </aside>
 
-        {/* Mobile Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <div className="fixed inset-0 z-50 flex lg:hidden">
@@ -341,7 +339,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         </AnimatePresence>
 
-        {/* Main Content */}
         <div className="relative z-10 flex min-w-0 flex-1 flex-col bg-transparent">
           <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-indigo-100/70 bg-white/58 px-4 backdrop-blur-md sm:px-8">
             <div className="flex min-w-0 items-center gap-3">
@@ -395,7 +392,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </kbd>
               </form>
 
-              {/* Notifications */}
               <div className="relative">
                 <motion.button
                   whileTap={{ scale: 0.94 }}
@@ -461,7 +457,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </AnimatePresence>
               </div>
 
-              {/* User Avatar & Dropdown */}
               <div className="relative">
                 <motion.button
                   whileTap={{ scale: 0.96 }}
@@ -549,7 +544,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </main>
         </div>
 
-        {/* Compact Mobile Bottom Navigation */}
         <nav className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-stone-200 bg-white/95 py-2 backdrop-blur-md lg:hidden">
           {[
             { href: "/dashboard", label: "Overview", icon: Home },

@@ -32,7 +32,6 @@ export async function POST(
 
     const report = await verifyEmailTechnicalChecks(targetEmail);
 
-    // IMPORTANT: Never upgrade an inferred or custom email to "Verified" via syntax/MX alone.
     let updatedStatus = existing?.status ?? "Inferred";
     if (!report.syntaxValid || report.disposable) {
       updatedStatus = "Invalid";

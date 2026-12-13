@@ -44,7 +44,6 @@ export function LightParticles({ variant }: { variant: BackgroundVariant }) {
         />
       ))}
 
-      {/* Flowing Network Constellation Nodes (Hero & Discovery) */}
       {showConstellation && (
         <svg
           className="fr-aurora-3 hidden md:block absolute right-6 top-10 h-56 w-80 opacity-[0.26]"

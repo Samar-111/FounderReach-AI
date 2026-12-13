@@ -127,37 +127,31 @@ export function AuroraWaves({ variant }: { variant: BackgroundVariant }) {
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${theme.opacityClass}`}
     >
-      {/* Large Flowing Aurora Ribbon 1 */}
       <div
         className="fr-aurora-1 absolute -top-28 left-[-14%] h-[460px] w-[80%] rounded-[100%] mix-blend-multiply"
         style={{ background: theme.ribbon1 }}
       />
 
-      {/* Counter-Flowing Aurora Ribbon 2 */}
       <div
         className="fr-aurora-2 absolute top-[8%] right-[-16%] h-[440px] w-[76%] rounded-[100%] mix-blend-multiply"
         style={{ background: theme.ribbon2 }}
       />
 
-      {/* Deep Horizon Aurora Veil 3 */}
       <div
         className="fr-aurora-3 absolute -bottom-28 left-[8%] h-[380px] w-[84%] rounded-[100%] blur-3xl mix-blend-multiply"
         style={{ background: theme.ribbon3 }}
       />
 
-      {/* Traveling Horizontal Luminous Light Wave */}
       <div
         className="fr-wave-x absolute top-[26%] left-0 h-32 w-[78%] rounded-full blur-2xl mix-blend-screen sm:h-40"
         style={{ background: theme.waveH }}
       />
 
-      {/* Traveling Diagonal Luminous Streak */}
       <div
         className="fr-wave-diag absolute top-[38%] -left-[10%] h-28 w-[90%] rounded-full blur-2xl mix-blend-multiply sm:h-36"
         style={{ background: theme.waveDiag }}
       />
 
-      {/* Animated Organic SVG Aurora Ribbon */}
       <svg
         className="fr-aurora-2 absolute inset-x-0 top-[14%] h-[360px] w-full opacity-55 mix-blend-multiply"
         viewBox="0 0 1440 360"

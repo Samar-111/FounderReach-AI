@@ -179,7 +179,6 @@ export async function extractTextFromResumeFile(
   const lower = fileName.toLowerCase();
   const ext = path.extname(lower) || ".txt";
 
-  // Basic magic-byte sanity validation so fake/corrupted binaries fail fast
   if (ext === ".pdf") {
     const header = buffer.subarray(0, 1024).toString("latin1");
     if (!header.includes("%PDF")) {
@@ -276,7 +275,6 @@ function detectSkills(text: string, skillsSectionLines: string[] = []): Array<{ 
     }
   }
 
-  // Extract explicit comma/pipe-separated items inside the Skills section that might not be in dictionary
   for (const line of skillsSectionLines) {
     const stripped = line.replace(/^[A-Za-z &/]+:\s*/, "");
     const categoryHint = /^language/i.test(line)
@@ -298,7 +296,6 @@ function detectSkills(text: string, skillsSectionLines: string[] = []): Array<{ 
 
     for (const tok of tokens) {
       const key = tok.toLowerCase();
-      // Skip sentence-like words
       if (/^(and|with|using|including|skills|technologies|proficient|familiar|experienced)$/i.test(key)) {
         continue;
       }
@@ -405,7 +402,6 @@ function parseEducations(lines: string[]): ParsedResumeData["educations"] {
   }
   pushCurrent();
 
-  // Fallback if Education heading had unstructured text without keywords
   if (educations.length === 0 && lines.length > 0) {
     const joined = lines.join("\n");
     const cgpaMatch = joined.match(/(?:CGPA|GPA|Percentage)\s*[:\-]?\s*([0-9]+(?:\.[0-9]+)?(?:\s*\/\s*10|\s*\/\s*4|%)?)/i);
@@ -477,7 +473,6 @@ function parseExperiences(lines: string[]): ParsedResumeData["experiences"] {
     let duration = durMatch ? durMatch[1].trim() : null;
 
     if (parts.length >= 2) {
-      // Determine which part looks like the role vs company
       if (ROLE_HINT_RE.test(parts[0]) && !ROLE_HINT_RE.test(parts[1])) {
         role = parts[0];
         company = parts[1];
@@ -490,7 +485,6 @@ function parseExperiences(lines: string[]): ParsedResumeData["experiences"] {
       }
     } else if (parts.length === 1) {
       role = parts[0];
-      // Check next line if it's a non-bullet company/date line
       const next = lines[i + 1];
       if (next && !/^[•\-*]/.test(next) && next.length < 95 && !ROLE_HINT_RE.test(next)) {
         const nextDur = next.match(DATE_RANGE_RE);
@@ -567,7 +561,6 @@ function parseProjects(lines: string[]): ParsedResumeData["projects"] {
 }
 
 function normalizeCandidateName(line: string): string {
-  // Strip trailing pipes/contact info if header put Name | Role on line 1
   const base = line.split(/\s*[|–—]\s*/)[0].trim();
   if (base === base.toUpperCase() && base.length > 3) {
     return base
@@ -581,7 +574,6 @@ function extractPhone(text: string): string | null {
   const m = text.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}\b/);
   if (!m) return null;
   const digits = m[0].replace(/\D/g, "");
-  // Require at least 10 digits and avoid matching year ranges like 2023-2027
   if (digits.length < 10 || digits.length > 15) return null;
   if (/^(19|20)\d{2}/.test(digits) && digits.length === 8) return null;
   return m[0].trim();
@@ -632,7 +624,6 @@ export function parseResumeText(rawText: string, engine = "deterministic"): Pars
     .filter((l) => l.length > 4)
     .slice(0, 8);
 
-  // Strictly extracted explicit interests only (never invent if missing)
   const careerInterests = Array.from(
     new Set(
       (sections.interests || [])
@@ -642,7 +633,6 @@ export function parseResumeText(rawText: string, engine = "deterministic"): Pars
     )
   ).slice(0, 10);
 
-  // Dynamically generate suggestions based strictly on THIS uploaded resume's skills, projects, experience & text
   const skillNames = new Set(skills.map((s) => s.name));
   const corpusLower = rawText.toLowerCase();
 
@@ -741,7 +731,6 @@ export function parseResumeText(rawText: string, engine = "deterministic"): Pars
     suggestedRolesSet.add("Software Engineer Intern");
   }
 
-  // Filter suggestions so already-extracted careerInterests aren't repeated
   const existingInterestLower = new Set(careerInterests.map((x) => x.toLowerCase()));
   const suggestedInterests = Array.from(suggestedInterestsSet)
     .filter((s) => !existingInterestLower.has(s.toLowerCase()))
@@ -753,7 +742,6 @@ export function parseResumeText(rawText: string, engine = "deterministic"): Pars
     /\b(Bengaluru|Bangalore|Mumbai|New Delhi|Delhi|NCR|Gurugram|Gurgaon|Hyderabad|Pune|Chennai|Noida|Kolkata|Ahmedabad|Jaipur|Indore|Bhopal|Kochi|Chandigarh|Surat|India|Remote)\b/i
   );
 
-  // Extract concise headline only if second header line looks like a role/tagline (not contact info)
   const headlineLine = headerLines.find(
     (l) =>
       l !== nameLine &&
@@ -765,7 +753,6 @@ export function parseResumeText(rawText: string, engine = "deterministic"): Pars
 
   const bio = (sections.summary || []).join(" ").slice(0, 600) || null;
 
-  // Honest review flags for missing or ambiguous fields
   const reviewFlags: string[] = [];
   if (!fullName) reviewFlags.push("Full name could not be detected cleanly — please verify.");
   if (!emailMatch) reviewFlags.push("No email address found in this resume — enter your email before final save.");
