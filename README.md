@@ -40,6 +40,114 @@ FounderReach AI is an open-source, safety-first AI cold-outreach platform for di
 
 ---
 
+## Architecture
+
+FounderReach AI is organized as a modular monolithic **Next.js 15 App Router** application backed by **PostgreSQL** via **Prisma ORM**, pairing local document-parsing and matching engines with an interactive editorial UI.
+
+### High-Level System Diagram
+
+```mermaid
+flowchart TB
+  subgraph Client["Client Layer (Next.js App Router + React 19)"]
+    Public["Public Pages<br/>/ , /login , /signup"]
+    Workspace["Workspace Pages<br/>/dashboard , /profile , /discover , /saved<br/>/founders/[id] , /drafts , /tracker , /database , /settings"]
+    Onboarding["OnboardingContext<br/>(6-step shared state & session sync)"]
+    Motion["UI, Framer Motion & Ambient Background System"]
+  end
+
+  subgraph API["Next.js API Layer (src/app/api/* — Zod Validated)"]
+    AuthAPI["/api/auth & /api/overview & /api/settings"]
+    ProfileAPI["/api/profile & /api/resume/parse"]
+    DiscoveryAPI["/api/founders/* & /api/startups/*"]
+    OutreachAPI["/api/emails/* & /api/outreach/*"]
+  end
+
+  subgraph Engines["Domain Engines (src/lib/* & python/*)"]
+    Parser["Resume Parser<br/>Python (pdfplumber / pypdf / python-docx)<br/>+ Node fallback (pdf-parse / mammoth)"]
+    Matcher["Hybrid Matching Engine<br/>5-Factor Weights (30/25/20/15/10)<br/>+ TF-IDF Cosine Similarity"]
+    EmailGen["Cold Email Engine<br/>Optional Local Ollama (llama3.2)<br/>+ Deterministic Fact-Grounded Fallback"]
+    Verifier["Email Checker<br/>Regex + Disposable Check + dns.resolveMx"]
+  end
+
+  subgraph Data["Persistence Layer (Prisma ORM -> PostgreSQL)"]
+    ProfileModels["Profile: User, UserProfile, Education,<br/>Experience, Project, Skill"]
+    StartupModels["Directory: Startup, Founder,<br/>FounderSource, FounderEmail"]
+    WorkflowModels["Outreach: Match, SavedFounder,<br/>EmailDraft, Outreach, FollowUp"]
+  end
+
+  Client --> API
+  ProfileAPI --> Parser
+  ProfileAPI --> Matcher
+  DiscoveryAPI --> Matcher
+  DiscoveryAPI --> Verifier
+  OutreachAPI --> EmailGen
+  API --> Data
+```
+
+### Core Architectural Flows
+
+1. **Session & Profile Onboarding (`/login`, `/signup`, `/profile`)**
+   - `POST /api/auth` issues an `httpOnly` session cookie isolating each user's workspace from the pre-seeded demo profile.
+   - `POST /api/resume/parse` accepts PDF/DOCX/TXT files (`<= 5 MB`), computes a SHA-256 hash, extracts text via `python/parse_resume.py` (with pure-Node `pdf-parse` / `mammoth` fallback for serverless environments), detects low-text scanned PDFs, and returns uncached structured fields (`Cache-Control: no-store`).
+   - `OnboardingContext` preserves extracted and edited state across all 6 onboarding steps before `PUT /api/profile` persists relational records and automatically runs `recomputeUserMatches`.
+
+2. **Explainable Founder Matching (`src/lib/matching.ts`, `src/lib/recompute-matches.ts`)**
+   - Scores every user–founder pair on a deterministic **100-point rubric**: Skills (`30%`), Domain (`25%`), Experience & Projects (`20%`), Role (`15%`), and Location & Stage (`10%`), blended with TF-IDF cosine similarity.
+   - Stores itemized sub-scores and grounded `overlapFacts` / `reasons` in the `Match` table so every recommendation is auditable on `/discover` and `/founders/[id]`.
+
+3. **Fact-Grounded Email Generation & Safety Controls (`src/lib/email-generator.ts`, `src/lib/email-verification.ts`)**
+   - Builds cold email drafts from verified profile fields, matched startup attributes, and `overlapFacts`, optionally phrased via local **Ollama** or a deterministic multi-tone fallback (`concise`, `technical`, `curious`, `professional`, `friendly`, `direct`).
+   - Email checks validate syntax, disposable domains, and live DNS MX records (`dns/promises`) without mailbox probing.
+   - `POST /api/emails/test-send` enforces a hard guard allowing SMTP delivery **only** to the authenticated user's own `UserProfile.email`.
+
+### Database Schema (15 Relational Models)
+
+Defined in [prisma/schema.prisma](./prisma/schema.prisma) for PostgreSQL (`DATABASE_URL` pooled + `DIRECT_URL` direct):
+
+| Domain | Models | Responsibility |
+| :--- | :--- | :--- |
+| **User & Profile** | `User`, `UserProfile`, `Education`, `Experience`, `Project`, `Skill` | Session user, parsed resume metadata, preferences, education, work history, projects, and categorized skills |
+| **Startup Catalog** | `Startup`, `Founder`, `FounderSource`, `FounderEmail` | Researched Indian startups, founder profiles, source attribution links, and email syntax/MX verification records |
+| **Matching & Outreach** | `Match`, `SavedFounder`, `EmailDraft`, `Outreach`, `FollowUp` | Per-user explainable scores, bookmarks/notes, grounded drafts, pipeline stage tracking, and follow-up reminders |
+
+### Project Structure
+
+```text
+.
+├── data/                         # Seed datasets (indian_startups.json, indian_startups.csv)
+├── docs/                         # Architecture, data sourcing, methodology & verification docs
+├── prisma/
+│   ├── schema.prisma             # 15-model PostgreSQL schema
+│   └── seed.ts                   # Seeds startups, founders, emails, matches & demo profile
+├── python/
+│   └── parse_resume.py           # Local PDF/DOCX extraction helper
+├── src/
+│   ├── app/
+│   │   ├── api/                  # REST endpoints (auth, overview, profile, resume, founders, emails, outreach, startups, settings)
+│   │   ├── dashboard/            # Overview dashboard
+│   │   ├── discover/             # Search, filter & ranked founder discovery
+│   │   ├── founders/[id]/        # Founder detail, match breakdown & MX verify
+│   │   ├── drafts/               # 3-pane AI cold email composer studio
+│   │   ├── tracker/              # Outreach status & follow-up tracker
+│   │   ├── database/             # Startup catalog explorer & CSV import/export
+│   │   ├── profile/              # 6-step resume onboarding & profile editor
+│   │   ├── saved/                # Saved founders list & notes
+│   │   ├── settings/             # Ollama, SMTP & dataset status inspection
+│   │   └── (page|login|signup)/  # Public landing page & workspace auth routes
+│   ├── components/
+│   │   ├── background/           # Multi-layer animated ambient background system
+│   │   ├── landing/              # Interactive homepage walkthrough previews
+│   │   ├── profile/              # Shared 6-step OnboardingContext provider
+│   │   └── (AppShell|Badges|motion|ui).tsx
+│   └── lib/                      # DB client, matching, email generation/verification, resume parsing, types
+└── tests/
+    └── core.test.ts              # Vitest unit tests for matching, parsing & email logic
+```
+
+For API endpoint contracts and deeper security details, see [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+
+---
+
 ## Local Setup Instructions
 
 ### 1. Prerequisites
